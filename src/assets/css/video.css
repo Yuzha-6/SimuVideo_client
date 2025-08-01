@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.main-box {
+    position: absolute;
+    width: 100%;
+    /* 移除 min-width 或设为更小值，避免强制撑开 */
+    min-width: 1200px; /* 改为 1200px，至少支持视频宽度 */
+    min-height: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 这会让子元素水平居中（关键） */
+    background-color: #f6f7f8;
+}
+
+.video-box {
+    /* 限制最大宽度 */
+    max-width: 1200px;
+    /* 水平居中（flex 已经居中，但加上 margin auto 更保险） */
+    margin: 110px auto 0;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* 确保不会因为父级 min-width 被强制拉伸 */
+    /* 使用 flex 居中后，子元素会自动居中 */
+}
+
+.video {
+    /* 水平居中 */
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin-bottom: 20px;
+    /* 可选：添加边框或阴影调试显示 */
+    /* border: 1px solid #ddd; */
+    display: block; /* 视频是替换元素，建议显式 block */
+}
+
+.video-info {
+    width: 80%;
+    max-width: 1200px; /* 与视频同宽，避免过宽 */
+    height: 65px;
+    background-color: #fff;
+    border-radius: 8px;
+    user-select: none;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 20px;
+    justify-content: space-between;
+    margin: 0 auto 20px; /* 也居中信息栏 */
+}
+
+.video-title {
+    width: fit-content;
+    max-width: 1000px;
+    font-size: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.video-title:hover {
+    animation: showDropUp .5s;
+    animation-fill-mode: forwards;
+    overflow-y: auto;
+}
+
+@keyframes showDropUp {
+    0% {
+        transform: translateY(-5px);
+        height: 25px;
+    }
+    100% {
+        transform: translateY(0px);
+        height: 50px;
+    }
+}
+
+.collect {
+    margin-left: 30px;
+    width: 32px;
+    height: 50px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.collect::before {
+    font-size: 32px;
+}
+
+.collect:hover {
+    color: #FF9900;
+}
+
+.iscollect {
+    margin-left: 30px;
+    width: 45px;
+    height: 50px;
+    cursor: pointer;
+    color: #FF9900;
+}
+
+.iscollect::before {
+    font-size: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.iscollect p {
+    position: absolute;
+    display: flex;
+    width: 52px;
+}
